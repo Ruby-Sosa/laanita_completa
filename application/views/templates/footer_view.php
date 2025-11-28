@@ -5,12 +5,16 @@
     <div class="row align-items-center text-center text-md-start">
 
       
-      <div class="col-md-4 mb-4 mb-md-0">
-        <img src="<?php echo base_url('assets/img/Anita_logo.jpg'); ?>" alt="La Anita" class="img-fluid mb-3" style="max-width: 140px;">
-        <p class="small mb-0">
-          Más de 100 años compartiendo el auténtico sazón yucateco.
-        </p>
-      </div>
+<div class="col-md-4 mb-4 mb-md-0 text-center">
+  <img src="<?php echo base_url('assets/img/Anila_Logo.png'); ?>" 
+     alt="La Anita" 
+     class="img-fluid mb-3"
+     style="max-width: 300px; ">
+  <p class="lead text-yellow">
+  Más de 100 años compartiendo el auténtico sazón yucateco.
+</p>
+
+</div>
 
       
       <div class="col-md-4 mb-4 mb-md-0">

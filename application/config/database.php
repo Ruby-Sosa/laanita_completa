@@ -74,13 +74,12 @@ $active_group = 'default';
 $query_builder = TRUE;
 
 $db['default'] = array(
-    'dsn'	=> '',
-	'hostname' => 'Driver={sql server};server=DESKTOP-E859G5F\SQLEXPRESSR;Database=bd_laanita;',
-	'username' => 'sa',
-	'password' => '123456',
-	'database' => 'bd_laanita',
-	//'dbdriver' => 'mysqli',
-	'dbdriver' =>'odbc',              
+    'dsn'      => '',
+    'hostname' => 'DESKTOP-E859G5F\SQLEXPRESSR',  
+    'username' => 'sa',                    
+    'password' => '123456',    
+    'database' => 'bd_laanita',            
+    'dbdriver' => 'sqlsrv',                
     'dbprefix' => '',
     'pconnect' => FALSE,
     'db_debug' => (ENVIRONMENT !== 'production'),
@@ -95,3 +94,4 @@ $db['default'] = array(
     'failover' => array(),
     'save_queries' => TRUE
 );
+

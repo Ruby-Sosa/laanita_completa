@@ -15,8 +15,15 @@ class Menu_model extends CI_Model {
         $this->db->order_by('orden', 'ASC');
 
         $query = $this->db->get();
+        $items = ($query && $query->num_rows() > 0) ? $query->result() : [];
 
-        // Retornar resultados o arreglo vacío
-        return ($query && $query->num_rows() > 0) ? $query->result() : [];
+        // Corregir “La Anita” para que apunte al home si está vacío o es 'inicio'
+        foreach ($items as $item) {
+            if ($item->url == 'inicio' || empty($item->url)) {
+                $item->url = ''; // va al home
+            }
+        }
+
+        return $items;
     }
 }

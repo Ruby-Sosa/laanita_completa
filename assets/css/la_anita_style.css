@@ -1,10 +1,10 @@
 /* ======================================
-   PALETA Y FUENTES BASE
+PALETA Y FUENTES BASE
 ====================================== */
 :root {
   --azul-anita: #009FE3;
   --azul-profundo: #0077B6;
-  --amarillo-anita: #FFD60A;
+  --amarillo-anita: #FFDD00; /* 🔆 Amarillo más brillante y cálido */
   --naranja-anita: #F57C00;
   --rosa-mexicano: #EC407A;
   --verde-lima: #66BB6A;
@@ -37,6 +37,15 @@ body {
   letter-spacing: 0.5px;
 }
 
+.navbar-brand img {
+  height: 60px; /* logo un poco más grande */
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05);
+}
+
 .nav-link {
   color: white !important;
   transition: color 0.3s ease;
@@ -47,7 +56,7 @@ body {
 }
 
 /* ======================================
-   SECCIÓN INICIO
+  SECCIÓN INICIO
 ====================================== */
 .inicio-anita {
   background: linear-gradient(180deg, var(--azul-anita) 0%, #00BFFF 100%);
@@ -71,30 +80,104 @@ body {
 }
 
 /* ======================================
-   TARJETAS (PRODUCTOS / LANZAMIENTOS)
+    TARJETAS (PRODUCTOS / LANZAMIENTOS)
 ====================================== */
 .card {
   border: none;
   border-radius: 15px;
   background-color: var(--blanco-suave);
   transition: all 0.3s ease;
+  height: 100%; /* iguala altura dentro del grid */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 8px 25px rgba(255, 165, 0, 0.3);
+  box-shadow: 0 8px 25px rgba(255, 165, 0, 0.4);
 }
 
+/* Imagen */
+.card-img-top {
+  max-height: 200px;
+  object-fit: contain;
+  padding-top: 10px;
+}
+
+/* Cuerpo */
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Título */
 .card-title {
   color: var(--rojo-anita);
-  font-family: var(--fuente-texto);
   font-weight: bold;
+  font-size: 1.6rem;
+  margin-top: 10px;
 }
 
+/* Descripción */
 .card-text {
   color: #444;
+  font-size: 1.0rem;
+  font-weight: 800 !important;
+  flex-grow: 1;
 }
 
+/*  Precio  */
+.card .text-success,
+.card p.text-success {
+  color: #1B5E20 !important;  /* verde oscuro */
+  font-size: 1.5rem !important; /* más grande */
+  font-weight: 800 !important; /* más grueso */
+  margin: 10px 0 !important;
+}
+
+/* Badge */
+.card .badge.bg-primary {
+  background-color: var(--amarillo-anita) !important;
+  color: #1a1a1a !important;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 20px 30px; /* ← aumenta el tamaño */
+  font-size: 0.95rem;
+  display: inline-block;
+  width: 100%; /* iguala ancho visual al botón naranja */
+  box-shadow: 0 3px 8px rgba(255, 193, 7, 0.4);
+  transition: all 0.2s ease;
+}
+
+.card .badge.bg-primary:hover {
+  background-color: var(--naranja-anita) !important;
+  color: #fff !important;
+  transform: scale(1.05);
+}
+
+.card .btn {
+  background-color: var(--naranja-anita) !important;
+  color: #fff !important;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 25px;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card .btn:hover {
+  background-color: var(--amarillo-anita) !important;
+  color: #1a1a1a !important; /* texto oscuro para contraste */
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255, 214, 10, 0.8);
+}
 /* ======================================
    BOTONES
 ====================================== */
@@ -112,7 +195,7 @@ body {
 }
 
 /* ======================================
-   SECCIONES DESTACADAS
+    SECCIONES DESTACADAS
 ====================================== */
 .bg-orange {
   background-color: var(--naranja-anita) !important;
@@ -132,7 +215,7 @@ body {
 }
 
 /* ======================================
-   PÁGINA NOSOTROS
+    PÁGINA NOSOTROS
 ====================================== */
 .nosotros-page h1, 
 .nosotros-page h2 {
@@ -154,7 +237,7 @@ body {
 }
 
 /* ======================================
-   CONTACTO
+    CONTACTO
 ====================================== */
 .contacto-card {
   background-color: var(--blanco-suave);
@@ -169,50 +252,72 @@ body {
 }
 
 /* ======================================
-   FOOTER
+    FOOTER
 ====================================== */
-.footer-anita {
-  background: linear-gradient(180deg, #004aad 0%, #002b6e 100%);
-  font-family: var(--fuente-texto);
-  padding: 20px 0;
-  color: white;
+footer.footer-anita {
+  background: linear-gradient(180deg, #009fe3 0%, #005f99 100%);
+  color: #fff;
+  padding: 50px 0;
   text-align: center;
-}
-
-.footer-anita .text-yellow {
-  color: var(--amarillo-anita) !important;
+  font-family: 'Lato', sans-serif;
 }
 
 .footer-anita a {
-  color: #fff;
+  color: #ffffff;
   transition: color 0.3s ease;
 }
 
 .footer-anita a:hover {
-  color: var(--amarillo-anita);
+  color: #ffcc00;
   text-decoration: underline;
 }
 
+.footer-anita img {
+  max-width: 220px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
 .footer-anita .social-link {
+  color: #ffffff;
   margin: 0 10px;
-  font-size: 1.5rem;
-  transition: transform 0.3s ease;
+  font-size: 1.8rem;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .footer-anita .social-link:hover {
-  transform: scale(1.2);
-  color: var(--amarillo-anita);
+  transform: scale(1.3);
+  color: #ffcc00;
 }
 
-/* Recetas */
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0px 8px 25px rgba(255, 153, 0, 0.3);
+.footer-anita hr {
+  border-color: rgba(255, 255, 255, 0.3);
+  width: 80%;
+  margin: 30px auto;
 }
 
+.footer-anita .lead,
+footer .lead,
+footer p.text-yellow {
+  color: #ffcc00 !important;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
 
+.mini-cart-contenedor {
+    position: fixed;
+    top: 120px;
+    right: -400px;
+    width: 350px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 15px;
+    transition: all .4s ease;
+    z-index: 99999;
+}
 
-
+.mini-cart-contenedor.mostrar {
+    right: 20px;
+}

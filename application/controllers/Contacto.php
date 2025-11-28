@@ -7,18 +7,26 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @property CI_Form_validation $form_validation
  * @property Contacto_model $Contacto_model
  */
-class Contacto extends CI_Controller {
+class Contacto extends   CI_Controller{
 
     public function __construct() {
         parent::__construct();
         
         $this->load->model('Contacto_model');
         $this->load->library('form_validation');
+        $this->load->library('session');
         $this->load->helper('url');
     }
 
     public function index() {
         $data['title'] = 'Contacto | La Anita';
+        if ($this->session->userdata('logueado')) {
+            $usuario_id = $this->session->userdata('usuario_id');
+            $carrito = $this->Carrito_model->obtener_carrito_usuario($usuario_id);
+            if (!empty($carrito)) {
+                $data['carrito'] = $carrito;
+            }
+        }
 
         
         $data['menu_items'] = array(

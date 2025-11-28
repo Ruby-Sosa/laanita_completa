@@ -1,0 +1,205 @@
+/* ============================
+   ESTILOS GENERALES DEL PANEL
+   ============================ */
+body {
+  font-family: "Source Sans Pro", sans-serif;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+/* Colores corporativos La Anita */
+:root {
+  --laanita-rojo: #c62828;
+  --laanita-amarillo: #ffca28;
+  --laanita-verde: #2e7d32;
+  --laanita-gris: #f4f6f9;
+}
+
+/* ============================
+   NAVBAR
+   ============================ */
+.navbar-laanita {
+  background: linear-gradient(90deg, var(--laanita-rojo), var(--laanita-amarillo));
+  border-bottom: 3px solid var(--laanita-rojo);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-laanita .nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.navbar-laanita .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #212529 !important;
+  border-radius: 5px;
+}
+
+/* ============================
+   SIDEBAR (menú lateral)
+   ============================ */
+.main-sidebar {
+  background-color: var(--laanita-rojo) !important;
+}
+
+.main-sidebar .brand-link {
+  background-color: #b71c1c !important;
+  color: white !important;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.main-sidebar .brand-link img {
+  opacity: 0.9;
+  height: 35px;
+  margin-right: 8px;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: var(--laanita-amarillo);
+  color: #000;
+  font-weight: 600;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================
+   TARJETAS Y TABLAS
+   ============================ */
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  border-bottom: none;
+}
+
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table th {
+  background-color: var(--laanita-rojo);
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #fff8e1;
+}
+
+/* ============================
+   BOTONES PERSONALIZADOS
+   ============================ */
+.btn-success {
+  background-color: var(--laanita-verde);
+  border: none;
+}
+
+.btn-warning {
+  background-color: var(--laanita-amarillo);
+  color: #000;
+  border: none;
+}
+
+.btn-danger {
+  background-color: var(--laanita-rojo);
+  border: none;
+}
+
+.btn-info {
+  background-color: #29b6f6;
+  border: none;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+  transition: all 0.2s ease;
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.main-footer {
+  background-color: var(--laanita-gris);
+  border-top: 2px solid var(--laanita-rojo);
+  padding: 10px 20px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.main-footer a {
+  color: var(--laanita-rojo);
+  text-decoration: none;
+}
+
+.main-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================
+   BADGES Y ESTADOS
+   ============================ */
+.badge.bg-success {
+  background-color: var(--laanita-verde) !important;
+}
+
+.badge.bg-secondary {
+  background-color: #9e9e9e !important;
+}
+
+.badge.bg-warning {
+  background-color: var(--laanita-amarillo) !important;
+  color: #000 !important;
+}
+
+/* ============================
+   ENCABEZADOS Y TEXTOS
+   ============================ */
+h1, h2, h3, h4, h5 {
+  color: var(--laanita-rojo);
+  font-weight: 600;
+}
+
+.text-danger {
+  color: var(--laanita-rojo) !important;
+}
+
+/* ============================
+   ANIMACIONES SUAVES
+   ============================ */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   LOGIN (si lo usas en admin)
+   ============================ */
+.login-page {
+  background: linear-gradient(180deg, var(--laanita-rojo), var(--laanita-amarillo));
+}
+
+.login-box {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}

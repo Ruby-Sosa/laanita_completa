@@ -1,39 +1,49 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-/**
- * @property CI_Loader $load
- * @property CI_Input $input
- * @property CI_Form_validation $form_validation
- * @property Contacto_model $Contacto_model
- */
 
 class Recetas extends CI_Controller {
 
-  public function __construct() {
-    parent::__construct();
-    
-    $this->load->model('Recetas_model', 'recetasModel');
-  }
+    public function __construct() {
+        parent::__construct();
 
-  public function index() {
-    $data['title'] = 'Recetas y Blogs | La Anita';
+        // Solo cargar lo necesario
+        $this->load->model('Recetas_model');  
+        $this->load->model('Menu_model');
+    }
 
-    
-    $data['menu_items'] = array(
-      (object) ['titulo' => 'La Anita', 'url' => ''],
-      (object) ['titulo' => 'Nosotros', 'url' => 'nosotros'],
-      (object) ['titulo' => 'Productos', 'url' => 'productos'],
-      (object) ['titulo' => 'Lanzamientos', 'url' => 'lanzamientos'],
-      (object) ['titulo' => 'Recetas / Blogs', 'url' => 'recetas'],
-      (object) ['titulo' => 'Contacto', 'url' => 'contacto']
-    );
+    // ============================
+    //      LISTADO DE RECETAS
+    public function index() {
 
-    
-    $data['recetas'] = $this->recetasModel->get_recetas();
+        $data['titulo_pagina'] = 'Recetas / Blogs | La Anita';
+        $data['menu_items'] = $this->Menu_model->obtener_items_nav();
+        $data['recetas'] = $this->Recetas_model->get_recetas();
 
-    
-    $this->load->view('templates/header_view', $data);
-    $this->load->view('la_anita/recetas_view', $data);
-    $this->load->view('templates/footer_view');
-  }
+        // Cargar vistas
+        $this->load->view('templates/header_view', $data);
+        $this->load->view('la_anita/recetas_view', $data);
+        $this->load->view('templates/footer_view');
+    }
+
+    // ============================
+    //      DETALLE DE RECETA
+    public function detalle($id) {
+
+        $receta = $this->Recetas_model->get_receta($id);
+
+        // Si no existe, mostrar 404
+        if (!$receta) {
+            show_404();
+            return;
+        }
+
+        $data['titulo_pagina'] = $receta->titulo . " | La Anita";
+        $data['receta'] = $receta;
+        $data['menu_items'] = $this->Menu_model->obtener_items_nav();
+
+        // Cargar vistas
+        $this->load->view('templates/header_view', $data);
+        $this->load->view('la_anita/receta_detalle_view', $data);
+        $this->load->view('templates/footer_view');
+    }
 }

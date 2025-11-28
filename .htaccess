@@ -1,6 +1,17 @@
-RewriteEngine on
-RewriteBase /la_anita/
-RewriteCond $1 !^(index.php|css|js|images|assets|plugins|webfonts|captcha|archivos|output|robots.txt) 
-RewriteCond %{REQUEST_FILENAME} !-f 
-RewriteCond %{REQUEST_FILENAME} !-d 
-RewriteRule ^(.*)$ index.php?/$1
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /la_anita/
+
+    # Si el archivo o directorio existe, no redirigir
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Excluir recursos estáticos
+    RewriteCond $1 !^(index\.php|assets|css|js|images|plugins|webfonts|captcha|archivos|output|robots\.txt|favicon\.ico)
+
+    # Redirigir todo a index.php
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+# Evitar listar directorios
+Options -Indexes

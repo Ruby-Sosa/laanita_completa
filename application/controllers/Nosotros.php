@@ -9,13 +9,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  */
 
 class Nosotros extends CI_Controller {
-
     public function __construct() {
         parent::__construct();
+        $this->load->library('session');  
     }
 
     public function index() {
         $data['titulo_pagina'] = 'Nosotros';
+
 
         // Menú temporal o estático
         $data['menu_items'] = array(
@@ -33,3 +34,4 @@ class Nosotros extends CI_Controller {
     }
 
 }
+

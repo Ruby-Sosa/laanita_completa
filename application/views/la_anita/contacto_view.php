@@ -6,7 +6,9 @@
     <div class="alert alert-success text-center"><?php echo $exito; ?></div>
   <?php endif; ?>
 
-  <?php echo validation_errors('<div class="alert alert-danger">', '</div>'); ?>
+  <?php if (validation_errors() && !isset($exito)) : ?>
+    <?php echo validation_errors('<div class="alert alert-danger">', '</div>'); ?>
+  <?php endif; ?>
 
   <div class="row justify-content-center">
     <div class="col-md-8">
@@ -37,8 +39,9 @@
   </div>
 
   <div class="text-center text-light mt-5">
-    <p><strong>Dirección:</strong> Calle 60 #123, Mérida, Yucatán</p>
-    <p><strong>Teléfono:</strong> (999) 123-4567</p>
-    <p><strong>Correo:</strong> contacto@laanita.com</p>
+    <p><strong>📍 Dirección:</strong> Calle 60 #123, Mérida, Yucatán</p>
+    <p><strong>📞 Teléfono:</strong> (999) 123-4567</p>
+    <p><strong>✉️ Correo:</strong> contacto@laanita.com</p>
   </div>
 </div>
+
